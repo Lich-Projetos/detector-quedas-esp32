@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "Detector de quedas MQTT",
     "disabled": false,
-    "info": "Fluxo de recepcao e depuracao. Conferir topicos com o firmware antes da demonstracao."
+    "info": "Recebe status e alertas publicados pela ESP32 no broker EMQX."
   },
   {
     "id": "broker-emqx-fall",
@@ -123,4 +123,3 @@
     "wires": []
   }
 ]
-
