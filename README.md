@@ -79,3 +79,12 @@ Os cenários YAML da pasta `automacao` podem ser executados com o Wokwi CLI, a p
 ## Observação
 
 O projeto foi desenvolvido e testado em ambiente simulado. Os limiares são parâmetros experimentais e não representam validação clínica ou uso como dispositivo médico. O broker indicado é público e utiliza conexão sem TLS; não envie dados pessoais por esses tópicos.
+
+
+## Vídeo de demonstração
+
+https://youtu.be/L-WPr57OLAE
+
+## Documentação
+
+A descrição do funcionamento, ligações, lógica do firmware, comunicação MQTT e resultados dos testes está em `documentacao/funcionamento.md`.
