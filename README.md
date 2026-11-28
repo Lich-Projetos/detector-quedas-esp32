@@ -25,19 +25,19 @@ O ESP32 lê os dados de aceleração e rotação do MPU6050. O programa verifica
 - Linguagem: C++.
 - Monitor serial: 115200 baud.
 
-As bibliotecas utilizadas estão listadas em \`libraries.txt\` e em \`platformio.ini\`.
+As bibliotecas utilizadas estão listadas em `libraries.txt` e em `platformio.ini`.
 
 ## Comunicação MQTT
 
-A simulação utiliza a rede Wi-Fi \`Wokwi-GUEST\` e o broker público EMQX.
+A simulação utiliza a rede Wi-Fi `Wokwi-GUEST` e o broker público EMQX.
 
-- Broker: \`broker.emqx.io\`
-- Porta: \`1883\`
+- Broker: `broker.emqx.io`
+- Porta: `1883`
 - Transporte: MQTT sobre TCP
-- Tópico de status: \`mackenzie/iot/queda/prototipo-01/status\`
-- Tópico de alerta: \`mackenzie/iot/queda/prototipo-01/alerta\`
+- Tópico de status: `mackenzie/iot/queda/prototipo-01/status`
+- Tópico de alerta: `mackenzie/iot/queda/prototipo-01/alerta`
 
-O fluxo em \`node-red/flow.json\` recebe os dois tópicos e mostra as mensagens nos nós Debug do Node-RED.
+O fluxo em `node-red/flow.json` recebe os dois tópicos e mostra as mensagens nos nós Debug do Node-RED.
 
 ## Lógica de detecção
 
@@ -51,28 +51,30 @@ O firmware utiliza os seguintes parâmetros experimentais:
 - Janelas de espera para impacto e repouso: 30 segundos.
 - Buzzer: tom de 1.200 Hz durante 1,5 segundo.
 
-A mensagem de alerta contém o evento, o valor de impacto e o tempo decorrido desde o início da simulação (\`tempo_ms\`).
+A mensagem de alerta contém o evento, o valor de impacto e o tempo decorrido desde o início da simulação (`tempo_ms`).
 
 ## Arquivos
 
-- \`src/main.cpp\`: firmware da ESP32.
-- \`platformio.ini\`: configuração de compilação do PlatformIO.
-- \`libraries.txt\`: bibliotecas do Wokwi.
-- \`diagram.json\`: ligações entre ESP32, MPU6050 e buzzer.
-- \`wokwi.toml\`: configuração do Wokwi CLI.
-- \`node-red/flow.json\`: fluxo para receber status e alertas MQTT.
-- \`automacao/\`: cenários de funcionamento normal, queda completa e impacto sem repouso.
+- `src/main.cpp`: firmware da ESP32.
+- `platformio.ini`: configuração de compilação do PlatformIO.
+- `libraries.txt`: bibliotecas do Wokwi.
+- `diagram.json`: ligações entre ESP32, MPU6050 e buzzer.
+- `wokwi.toml`: configuração do Wokwi CLI.
+- `node-red/flow.json`: fluxo para receber status e alertas MQTT.
+- `automacao/`: cenários de funcionamento normal, queda completa e impacto sem repouso.
+- `resultados/testes_funcionais.csv`: valores de impacto e resultados das quatro simulações.
+- `node-red/README.md`: instruções para importar o fluxo no Node-RED.
 
 ## Compilação
 
 1. Abra a pasta do projeto no Visual Studio Code com a extensão PlatformIO IDE instalada.
 2. No terminal, execute:
 
-   \`pio run\`
+   `pio run`
 
 3. Para acompanhar as mensagens seriais, utilize 115200 baud.
 
-Os cenários YAML da pasta \`automacao\` podem ser executados com o Wokwi CLI, a partir da pasta do projeto.
+Os cenários YAML da pasta `automacao` podem ser executados com o Wokwi CLI, a partir da pasta do projeto.
 
 ## Observação
 
