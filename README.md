@@ -1,22 +1,79 @@
-# Detector de quedas com ESP32
+# Detector de possíveis quedas com ESP32
 
-Projeto virtual no Wokwi: https://wokwi.com/projects/478697477338153985
+Projeto desenvolvido no Wokwi com ESP32 DevKitC, sensor MPU6050, buzzer piezoelétrico e comunicação MQTT.
 
-## Estrutura
+O ESP32 lê os dados de aceleração e rotação do MPU6050. O programa verifica uma sequência de baixa aceleração, impacto e repouso. Quando as condições são atendidas, o buzzer é acionado e uma mensagem de alerta é publicada no broker MQTT.
 
-- `firmware/fall_detector.ino`: sketch para ESP32, MPU6050, buzzer e MQTT.
-- `firmware/libraries.txt`: bibliotecas necessárias.
-- `wokwi/diagram.json`: montagem para importar no Wokwi.
-- `node-red/flow.json`: fluxo para acompanhar as mensagens no painel Debug.
+**Projeto no Wokwi:** https://wokwi.com/projects/478697477338153985
 
-## Configuração
+## Hardware
 
-1. Abra o projeto no Wokwi e confira o sketch e as ligações.
-2. Instale as bibliotecas listadas em `firmware/libraries.txt`.
-3. Antes de executar, use o mesmo tópico MQTT no sketch e no fluxo Node-RED.
-4. Importe `node-red/flow.json` no Node-RED e confira o broker e o tópico.
-5. Rode a simulação e confirme a mensagem no Debug.
+| Componente | Ligação |
+|---|---|
+| ESP32 DevKitC | Controlador do protótipo |
+| MPU6050 - VCC | 3V3 |
+| MPU6050 - GND | GND |
+| MPU6050 - SDA | GPIO 21 |
+| MPU6050 - SCL | GPIO 22 |
+| Buzzer - positivo | GPIO 25 |
+| Buzzer - negativo | GND |
 
-O broker configurado como exemplo é `broker.emqx.io:1883`, sem TLS. Como é um broker público, use um tópico próprio.
+## Ambiente de desenvolvimento
 
-O sketch e o diagrama deste repositório são uma referência de trabalho e precisam ser conferidos com a versão original no Wokwi. Não há medições de latência incluídas. O campo `tempo_ms` indica tempo da simulação, não latência.
+- IDE: Visual Studio Code com PlatformIO IDE.
+- Plataforma: ESP32 / Arduino.
+- Linguagem: C++.
+- Monitor serial: 115200 baud.
+
+As bibliotecas utilizadas estão listadas em \`libraries.txt\` e em \`platformio.ini\`.
+
+## Comunicação MQTT
+
+A simulação utiliza a rede Wi-Fi \`Wokwi-GUEST\` e o broker público EMQX.
+
+- Broker: \`broker.emqx.io\`
+- Porta: \`1883\`
+- Transporte: MQTT sobre TCP
+- Tópico de status: \`mackenzie/iot/queda/prototipo-01/status\`
+- Tópico de alerta: \`mackenzie/iot/queda/prototipo-01/alerta\`
+
+O fluxo em \`node-red/flow.json\` recebe os dois tópicos e mostra as mensagens nos nós Debug do Node-RED.
+
+## Lógica de detecção
+
+O firmware utiliza os seguintes parâmetros experimentais:
+
+- Baixa aceleração: abaixo de 0,55 g.
+- Impacto: acima de 2,20 g.
+- Repouso: aceleração próxima de 1 g, com tolerância de 0,30 g.
+- Rotação no repouso: abaixo de 0,80 rad/s.
+- Tempo mínimo de repouso: 700 ms.
+- Janelas de espera para impacto e repouso: 30 segundos.
+- Buzzer: tom de 1.200 Hz durante 1,5 segundo.
+
+A mensagem de alerta contém o evento, o valor de impacto e o tempo decorrido desde o início da simulação (\`tempo_ms\`).
+
+## Arquivos
+
+- \`src/main.cpp\`: firmware da ESP32.
+- \`platformio.ini\`: configuração de compilação do PlatformIO.
+- \`libraries.txt\`: bibliotecas do Wokwi.
+- \`diagram.json\`: ligações entre ESP32, MPU6050 e buzzer.
+- \`wokwi.toml\`: configuração do Wokwi CLI.
+- \`node-red/flow.json\`: fluxo para receber status e alertas MQTT.
+- \`automacao/\`: cenários de funcionamento normal, queda completa e impacto sem repouso.
+
+## Compilação
+
+1. Abra a pasta do projeto no Visual Studio Code com a extensão PlatformIO IDE instalada.
+2. No terminal, execute:
+
+   \`pio run\`
+
+3. Para acompanhar as mensagens seriais, utilize 115200 baud.
+
+Os cenários YAML da pasta \`automacao\` podem ser executados com o Wokwi CLI, a partir da pasta do projeto.
+
+## Observação
+
+O projeto foi desenvolvido e testado em ambiente simulado. Os limiares são parâmetros experimentais e não representam validação clínica ou uso como dispositivo médico. O broker indicado é público e utiliza conexão sem TLS; não envie dados pessoais por esses tópicos.
