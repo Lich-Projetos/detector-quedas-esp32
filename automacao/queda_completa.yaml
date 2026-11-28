@@ -1,0 +1,66 @@
+name: 'Detector de quedas - sequencia completa automatizada'
+version: 1
+author: 'Projeto academico - Deteccao de Quedas'
+steps:
+  - wait-serial: '[MQTT] Conectado ao broker remoto EMQX.'
+  - delay: 1s
+
+  # Baixa aceleracao: aproximadamente 0,20 g.
+  - set-control:
+      part-id: imu1
+      name: accelX
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: accelY
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: accelZ
+      value: 0.2
+  - delay: 500ms
+
+  # Impacto: sqrt(2^2 + 2^2), aproximadamente 2,83 g.
+  - set-control:
+      part-id: imu1
+      name: accelX
+      value: 2
+  - set-control:
+      part-id: imu1
+      name: accelY
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: accelZ
+      value: 2
+  - delay: 500ms
+
+  # Repouso proximo de 1 g, com os giros zerados.
+  - set-control:
+      part-id: imu1
+      name: accelX
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: accelY
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: accelZ
+      value: 1
+  - set-control:
+      part-id: imu1
+      name: rotationX
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: rotationY
+      value: 0
+  - set-control:
+      part-id: imu1
+      name: rotationZ
+      value: 0
+  - delay: 1500ms
+
+  - wait-serial: '*** POSSIVEL QUEDA IDENTIFICADA ***'
+  - wait-serial: '[MQTT] Alerta enviado ao broker.'
